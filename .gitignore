@@ -1,0 +1,12 @@
+# OS and editor files
+.DS_Store
+.vscode/
+.idea/
+
+# Dependencies and environment
+node_modules/
+.env
+.env.*
+
+# Logs
+*.log
