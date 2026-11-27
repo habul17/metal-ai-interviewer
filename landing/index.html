@@ -264,6 +264,9 @@
   .rp__say { display: grid; gap: 10px; padding: 20px; border-radius: 12px; background: rgb(255 255 255 / .03); border: 1px solid rgb(255 255 255 / .08); }
   .rp__say .mono-s { color: var(--steel-2); }
   .rp__say p:last-child { margin: 0; font-size: 16px; line-height: 1.6; color: var(--ink); }
+  /* the score roll: each digit is its own strip, so the steel gradient goes on the digits */
+  .rp__num.mo-cr { background: none; }
+  .rp__num.mo-cr :is(.mo-cr__strip > span, .mo-cr__ch) { color: transparent; -webkit-background-clip: text; background-clip: text; background-image: var(--dark-chrome-type); }
   @media (max-width: 1023px) {
     .rp__body { grid-template-columns: minmax(0, 1fr); }
     .rp__list, .rp__open { grid-column: 1; }
@@ -474,6 +477,8 @@
     </div>
   </section>
 
+  <!-- The overall score (7.4, the mean of the eight scores) rolls once like an odometer when the report
+       scrolls into view: assets/moments/counter-rolls. -->
   <section class="section sec-report" id="report" aria-labelledby="report-h">
     <div class="wrap">
       <div class="section-head sec-head">
@@ -490,7 +495,7 @@
             <div class="rp__overall">
               <div>
                 <span class="mono-s">Overall</span>
-                <p class="rp__big"><span class="rp__num" data-count>7.4</span><span class="rp__of">/10</span></p>
+                <p class="rp__big" data-moment="counter-rolls"><span class="rp__num" data-count>7.4</span><span class="rp__of">/10</span></p>
               </div>
               <p class="rp__focus">Work on<br><span>the event loop and <code>this</code></span></p>
             </div>
