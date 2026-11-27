@@ -302,6 +302,35 @@
     .topic__t { font-size: 18px; }
   }
   @media (prefers-reduced-motion: reduce) { .topic__go { transition: none; } }
+
+  /* ---------------------------------------------------------------- questions: an accordion of native <details> */
+  .qa { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter, 24px); row-gap: 40px; align-items: start; }
+  .qa > .sec-head { grid-column: 1 / 6; margin: 0; }
+  .qa > .qa__list { grid-column: 7 / -1; }
+  .qa .sec-head h2 { max-width: 12ch; }
+  .qa__list { border-top: 1px solid rgb(255 255 255 / .08); }
+  .qa__list details { border-bottom: 1px solid rgb(255 255 255 / .08); }
+  .qa__list summary { list-style: none; display: flex; align-items: center; gap: 24px; min-height: 76px; cursor: pointer;
+    font-size: 20px; font-weight: 500; font-stretch: 104%; letter-spacing: -0.015em; color: var(--ink); }
+  .qa__list summary::-webkit-details-marker { display: none; }
+  .qa__list summary:hover { color: #fff; }
+  .qa__plus { margin-left: auto; flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgb(255 255 255 / .14); color: var(--steel-3);
+    transition: color .25s ease, border-color .25s ease; }
+  .qa__plus svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+  .qa__list summary:hover .qa__plus { border-color: rgb(255 255 255 / .3); color: #fff; }
+  .qa__list details[open] .qa__plus { color: #fff; }
+  .qa__plus svg { transition: transform .25s var(--ease, ease); }
+  .qa__list details[open] .qa__plus svg { transform: rotate(45deg); }
+  .qa__list details > p { margin: 0; padding: 0 72px 28px 0; max-width: 60ch; font-size: 17px; line-height: 1.6; color: var(--steel-3); }
+  @media (max-width: 1023px) {
+    .qa { grid-template-columns: minmax(0, 1fr); }
+    .qa > .sec-head, .qa > .qa__list { grid-column: 1; }
+  }
+  @media (max-width: 639px) {
+    .qa__list summary { font-size: 18px; min-height: 64px; gap: 16px; }
+    .qa__list details > p { padding-right: 0; font-size: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .qa__plus, .qa__plus svg { transition: none; } }
 </style>
 </head>
 <body>
@@ -507,6 +536,35 @@
           <a class="card topic" href="#start"><span class="topic__top"><span class="topic__tile"><svg class="topic__ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="6" height="6" x="16" y="16" rx="1"/><rect width="6" height="6" x="2" y="16" rx="1"/><rect width="6" height="6" x="9" y="2" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3m-7-4V8"/></g></svg></span><svg class="topic__go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span><span class="topic__t">DSA concepts</span><span class="topic__s">Patterns and complexity</span></a>
           <a class="card topic" href="#start"><span class="topic__top"><span class="topic__tile"><svg class="topic__ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 20v2m0-20v2m5 16v2m0-20v2M2 12h2m-2 5h2M2 7h2m16 5h2m-2 5h2M20 7h2M7 20v2M7 2v2"/><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="8" height="8" x="8" y="8" rx="1"/></g></svg></span><svg class="topic__go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span><span class="topic__t">Operating systems</span><span class="topic__s">Processes, threads and memory</span></a>
           <a class="card topic" href="#start"><span class="topic__top"><span class="topic__tile"><svg class="topic__ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2zm4-1a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></svg></span><svg class="topic__go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span><span class="topic__t">HR rounds</span><span class="topic__s">About you, out loud</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="qa">
+        <div class="section-head sec-head">
+          <p class="sec-label">Questions</p>
+          <h2 id="faq-h"><span class="steel-t">Questions, answered.</span></h2>
+        </div>
+        <div class="qa__list">
+          <details open>
+            <summary>Is Metal free?<span class="qa__plus" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10"/></svg></span></summary>
+            <p>Yes. It's free to start while Metal is in beta.</p>
+          </details>
+          <details>
+            <summary>Do I need a microphone?<span class="qa__plus" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10"/></svg></span></summary>
+            <p>It works best out loud, but you can type any answer instead.</p>
+          </details>
+          <details>
+            <summary>How is an answer scored?<span class="qa__plus" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10"/></svg></span></summary>
+            <p>An AI model checks your answer against the key points a strong answer covers, and how clearly you explained them.</p>
+          </details>
+          <details>
+            <summary>Does it work on my phone?<span class="qa__plus" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10"/></svg></span></summary>
+            <p>Yes. It runs in the browser on a phone or a laptop.</p>
+          </details>
         </div>
       </div>
     </div>
