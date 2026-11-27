@@ -331,6 +331,29 @@
     .qa__list details > p { padding-right: 0; font-size: 16px; }
   }
   @media (prefers-reduced-motion: reduce) { .qa__plus, .qa__plus svg { transition: none; } }
+
+  /* ---------------------------------------------------------------- close and footer: one last screen */
+  footer.closing { background: radial-gradient(45% 40% at 50% 34%, rgb(255 255 255 / .07), rgb(255 255 255 / 0) 70%), var(--bg); }
+  .closing__cta.close--type { align-items: center; justify-content: center; gap: 36px; text-align: center; }
+  .close__orb { width: 56px; height: 56px; border-radius: 50%;
+    background: radial-gradient(circle at 36% 24%, #fff 0 4%, rgb(255 255 255 / 0) 26%), radial-gradient(120% 60% at 50% 0%, #f4f5f7 0 22%, rgb(255 255 255 / 0) 48%), linear-gradient(180deg, #d8dade 0%, #8b8e95 44%, #4a4d53 50%, #121315 58%, #0d0e10 82%, #3d4046 100%);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .18), 0 0 60px rgb(255 255 255 / .1); }
+  .closing__cta.close--type h2 { margin: 0; max-width: 14ch; font-size: clamp(44px, 5.4vw + 10px, 88px); font-weight: 430; font-stretch: 104%; line-height: .98; letter-spacing: -0.055em;
+    padding-bottom: .05em; text-wrap: balance; -webkit-hyphens: manual; hyphens: manual; }
+  .close__act { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .close__act .btn { min-height: 52px; padding-inline: 28px; font-size: 16px; }
+  .close__act .sec-label { margin: 0; font-size: 11px; }
+  .closing__links .footer__lede { font: 400 15px/1.6 var(--font-text); letter-spacing: 0; color: var(--steel-3); max-width: 32ch; }
+  .footer .footer__col h3 { font: 400 11px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--steel-2); }
+  .footer .footer__col a { color: var(--steel-3); text-decoration: none; }
+  .footer .footer__col a:hover { color: #fff; }
+  .footer__legal { font: 400 11px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--steel-3); }
+  .footer__legal a { color: var(--steel-3); text-decoration: none; }
+  .footer__legal a:hover { color: #fff; }
+  @media (max-width: 639px) {
+    .close__act { width: 100%; }
+    .close__act .btn { width: 100%; }
+  }
 </style>
 </head>
 <body>
@@ -570,6 +593,36 @@
     </div>
   </section>
 </main>
+
+<!-- Closing call to action and footer. /signup, /signin, /privacy and /terms are routes of the
+     web app, which is built next. -->
+<footer class="footer closing" id="start" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <span class="close__orb" aria-hidden="true"></span>
+      <h2 id="close-h"><span class="steel-t">Your next interview, rehearsed.</span></h2>
+      <div class="close__act">
+        <a class="btn btn--primary" href="/signup">Start practising free</a>
+        <p class="sec-label">Free while in beta</p>
+      </div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="orb-dot" aria-hidden="true"></span>Metal</a>
+          <p class="footer__lede">The AI interviewer for developers.</p>
+        </div>
+        <nav class="span-2 start-7 footer__col" aria-label="Product"><h3>Product</h3><ul><li><a href="#how">How it works</a></li><li><a href="#topics">Topics</a></li><li><a href="#report">Report</a></li><li><a href="#faq">Questions</a></li></ul></nav>
+        <nav class="span-2 footer__col" aria-label="Account"><h3>Account</h3><ul><li><a href="/signin">Sign in</a></li><li><a href="/signup">Start free</a></li></ul></nav>
+        <nav class="span-2 footer__col" aria-label="Legal"><h3>Legal</h3><ul><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></nav>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Metal</span>
+        <span>Product names and logos are trademarks of their owners</span>
+      </div>
+    </div>
+  </div>
+</footer>
 
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
